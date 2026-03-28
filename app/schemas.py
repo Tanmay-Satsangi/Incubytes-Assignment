@@ -16,3 +16,12 @@ class EmployeeRead(EmployeeBase):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
+
+
+class SalaryCalculationRead(BaseModel):
+    employee_id: int
+    country: str
+    gross_salary: float
+    tds_rate: float
+    tds_amount: float
+    net_salary: float
