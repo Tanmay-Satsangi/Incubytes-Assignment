@@ -1,3 +1,5 @@
+from typing import Optional
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -25,3 +27,17 @@ class SalaryCalculationRead(BaseModel):
     tds_rate: float
     tds_amount: float
     net_salary: float
+
+
+class CountrySalaryMetrics(BaseModel):
+    country: str
+    count: int
+    min_salary: Optional[float] = None
+    max_salary: Optional[float] = None
+    average_salary: Optional[float] = None
+
+
+class JobTitleSalaryMetrics(BaseModel):
+    job_title: str
+    count: int
+    average_salary: Optional[float] = None
