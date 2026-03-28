@@ -45,3 +45,19 @@ def test_salary_calculation_endpoint_india(client):
 def test_salary_calculation_endpoint_not_found(client):
     response = client.get("/employees/404/salary-calculation")
     assert response.status_code == 404
+
+
+def test_salary_calculation_endpoint_united_states(client):
+    emp = client.post(
+        "/employees",
+        json={
+            "full_name": "Jane Doe",
+            "job_title": "Analyst",
+            "country": "United States",
+            "salary": 100_000,
+        },
+    ).json()
+    body = client.get(f"/employees/{emp['id']}/salary-calculation").json()
+    assert body["tds_rate"] == 0.12
+    assert body["tds_amount"] == 12_000
+    assert body["net_salary"] == 88_000

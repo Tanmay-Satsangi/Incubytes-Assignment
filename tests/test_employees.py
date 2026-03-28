@@ -66,3 +66,8 @@ def test_delete_employee(client):
 
 def test_delete_employee_not_found(client):
     assert client.delete("/employees/99").status_code == 404
+
+
+def test_create_employee_rejects_non_positive_salary(client):
+    payload = _sample_payload(salary=0)
+    assert client.post("/employees", json=payload).status_code == 422
